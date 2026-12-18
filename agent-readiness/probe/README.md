@@ -50,6 +50,10 @@ Rebuild the kit with `python3 build.py` (python 3, no packages). The same script
 
 **Cross-check (optional, one minute):** `./crosscheck.sh /path/to/clrsig` lists the checks that each variant raises. Each variant raises the checks it was built for (NAMES: 001, SUMMARY: 002, DESC: 003 and 017, PARAMS: 004, 005, 007 and 008, BODY: 006, EFFECT: 017). Every variant, GOOD included, also raises two background notes, 020 (the bulk close) and 021 (POST without idempotency information), so those two do not tell the variants apart.
 
+## The same pair from the sandbox
+
+`api-workbench-sandbox` serves the good and the poor ticket spec too, at `/agent-ready/openapi.yaml` and `/agent-poor/openapi.yaml` (spec only: no operation is implemented). The sandbox's poor spec has one extra deliberate defect, a `GET` that declares a request body (CS-AGENT-016), so it exits 1 at the default `--fail-on`. It is not the probe's `p2-poor.json`, which stays unchanged for the experiment.
+
 ## See one fail and one pass from a local server (optional)
 
 `clrsig agent-readiness` can read a spec from an address. Serve the variants and point it at two of them:
