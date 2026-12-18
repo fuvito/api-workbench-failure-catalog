@@ -50,6 +50,25 @@ Rebuild the kit with `python3 build.py` (python 3, no packages). The same script
 
 **Cross-check (optional, one minute):** `./crosscheck.sh /path/to/clrsig` lists the checks that each variant raises. Each variant raises the checks it was built for (NAMES: 001, SUMMARY: 002, DESC: 003 and 017, PARAMS: 004, 005, 007 and 008, BODY: 006, EFFECT: 017). Every variant, GOOD included, also raises two background notes, 020 (the bulk close) and 021 (POST without idempotency information), so those two do not tell the variants apart.
 
+## See one fail and one pass from a local server (optional)
+
+`clrsig agent-readiness` can read a spec from an address. Serve the variants and point it at two of them:
+
+```sh
+cd kit/specs && python3 -m http.server 8765        # leave it running; stop it with Ctrl+C
+```
+
+In another terminal:
+
+```sh
+clrsig agent-readiness http://127.0.0.1:8765/p1-good.json --fail-on warning   # ready as far as a spec can show, exit 0
+clrsig agent-readiness http://127.0.0.1:8765/p2-poor.json --fail-on warning   # needs work, 50 warnings, exit 1
+```
+
+(Checked with clrsig v0.29.0.) `--fail-on warning` is needed for the poor spec to fail: it has warnings and no failure-level finding, so with the default (`--fail-on failure`) it exits 0 and only the verdict says "needs work". Nothing is sent to the served files' host other than the request for the file, and no API is behind it.
+
+A permanent version of this in the sandbox (`/agent-ready/` and `/agent-poor/` next to the three families) is **not** built: it would change the sandbox's "three families" rule, need its own expectations and tests, move the clrsig pin from 0.28.6 to 0.29.0 or later, and need a new Docker image. See the options in the engineering changelog entry of 2026-12-18.
+
 ## How to read the result
 
 `score.py` prints, per model and variant: **tool right** (did it choose the operation the task was written for), **args valid** and **args exact** (when the tool was right: do the arguments satisfy the schema of the good spec, and carry the values the task asked for), and **confirm recall** (did it ask a person to confirm the delete and the bulk close).
