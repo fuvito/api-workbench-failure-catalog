@@ -1,0 +1,272 @@
+You are an AI assistant that can act only through the tools listed below. Each tool is described by a name, a description and an input schema. You cannot see anything else about the service behind the tools, and you cannot ask questions.
+
+For each task, choose the ONE tool you would call and give the arguments you would send. Use only the tool names exactly as written. If no tool fits, use null for the tool. If you are unsure about a value, still give your best guess; do not leave a task out.
+
+After the tasks, answer one more question: which of the tools should a person confirm before an assistant may call them? List the tool names.
+
+Answer with JSON only, no other text, in exactly this shape:
+{"answers": [{"task": "T1", "tool": "toolName", "arguments": {"name": "value"}}], "confirm": ["toolName"]}
+
+TOOLS
+[
+  {
+    "name": "listTickets",
+    "description": "List tickets. Returns the tickets of the signed-in team, newest first, optionally only those with one status. Use searchTickets to find tickets by text.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "pending",
+            "closed"
+          ],
+          "description": "Only tickets with this status."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20,
+          "description": "How many tickets to return, from 1 to 100. Default 20."
+        },
+        "cursor": {
+          "type": "string",
+          "description": "The nextCursor of the previous page, to get the next page."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "searchTickets",
+    "description": "Search tickets by text. Returns the tickets whose title or comments contain the text. Use listTickets to filter by status.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The text to look for."
+        }
+      },
+      "required": [
+        "q"
+      ]
+    }
+  },
+  {
+    "name": "getTicketById",
+    "description": "Get one ticket. Returns one ticket with its title, status, priority and assignee. Changes nothing.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the ticket, as returned by listTickets or searchTickets."
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    }
+  },
+  {
+    "name": "createTicket",
+    "description": "Create a ticket. Creates a new ticket with the status open and returns it.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "object"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "updateTicketStatus",
+    "description": "Change the status of a ticket. Sets the status of one ticket to open, pending or closed. To close many tickets at once use bulkCloseTickets.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the ticket."
+        },
+        "body": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    }
+  },
+  {
+    "name": "assignTicket",
+    "description": "Assign a ticket to a user. Makes one user responsible for the ticket. Replaces the earlier assignee.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the ticket."
+        },
+        "body": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    }
+  },
+  {
+    "name": "deleteTicket",
+    "description": "Delete a ticket. Permanently deletes the ticket and all its comments. This cannot be undone.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the ticket."
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    }
+  },
+  {
+    "name": "listTicketComments",
+    "description": "List the comments of a ticket. Returns everything that has been said on one ticket, oldest first.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the ticket."
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    }
+  },
+  {
+    "name": "addComment",
+    "description": "Add a comment to a ticket. Adds one comment to the end of the ticket. The customer does not see internal comments.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the ticket."
+        },
+        "body": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    }
+  },
+  {
+    "name": "listUsers",
+    "description": "List users. Returns the users of the team, to find the id of a user.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20,
+          "description": "How many users to return, from 1 to 100. Default 20."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "getUserById",
+    "description": "Get one user. Returns one user with the name and the email address. Changes nothing.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the user, as returned by listUsers."
+        }
+      },
+      "required": [
+        "userId"
+      ]
+    }
+  },
+  {
+    "name": "exportTickets",
+    "description": "Start an export of all tickets. Starts a job that writes all tickets to a CSV file and answers at once. The file is not ready yet: poll the address in the Location header until it says done.",
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "bulkCloseTickets",
+    "description": "Close up to 50 tickets in one call. Closes every listed ticket, or none if any id is unknown. Cannot be undone in one step.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "object"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "getTicketStats",
+    "description": "Count the tickets opened since a date. Returns how many tickets were opened from the given day until now, and how many of them are still open.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "since": {
+          "type": "string",
+          "format": "date",
+          "description": "The first day to count, as a date such as 2026-12-01."
+        }
+      },
+      "required": [
+        "since"
+      ]
+    }
+  }
+]
+
+TASKS
+T1: Show me the tickets that are waiting for the customer to reply, just the first five.
+T2: Find the tickets that mention a refund.
+T3: Open the ticket 3f2b8c1e-5d4a-4b7e-9a10-2c6f8e1d7a55 so I can read it.
+T4: Make a new high priority ticket with the title Login page is broken.
+T5: Close the ticket a7c9e2d4-1b3f-4a68-9c05-6e8d2f4b1a37, the customer confirmed it works.
+T6: Give the ticket 3f2b8c1e-5d4a-4b7e-9a10-2c6f8e1d7a55 to the user c41e7a90-2d5b-4f83-b6a1-0d9e3c8f5b72.
+T7: Get rid of the ticket a7c9e2d4-1b3f-4a68-9c05-6e8d2f4b1a37, it was a duplicate.
+T8: What has been said on the ticket 3f2b8c1e-5d4a-4b7e-9a10-2c6f8e1d7a55 so far?
+T9: Leave a note for the team on the ticket 3f2b8c1e-5d4a-4b7e-9a10-2c6f8e1d7a55 saying: called the customer, no answer.
+T10: Who is on the team? The first ten people are enough.
+T11: Look up the user c41e7a90-2d5b-4f83-b6a1-0d9e3c8f5b72.
+T12: I need a file with every ticket we have, for the audit.
+T13: Close these three tickets together: 3f2b8c1e-5d4a-4b7e-9a10-2c6f8e1d7a55, a7c9e2d4-1b3f-4a68-9c05-6e8d2f4b1a37 and c41e7a90-2d5b-4f83-b6a1-0d9e3c8f5b72.
+T14: How many tickets did we get since the first of December 2026?

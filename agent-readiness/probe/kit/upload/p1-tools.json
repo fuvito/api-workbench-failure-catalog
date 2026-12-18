@@ -1,0 +1,292 @@
+[
+  {
+    "name": "listTickets",
+    "description": "List tickets. Returns the tickets of the signed-in team, newest first, optionally only those with one status. Use searchTickets to find tickets by text.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "pending",
+            "closed"
+          ],
+          "description": "Only tickets with this status."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20,
+          "description": "How many tickets to return, from 1 to 100. Default 20."
+        },
+        "cursor": {
+          "type": "string",
+          "description": "The nextCursor of the previous page, to get the next page."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "searchTickets",
+    "description": "Search tickets by text. Returns the tickets whose title or comments contain the text. Use listTickets to filter by status.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The text to look for."
+        }
+      },
+      "required": [
+        "q"
+      ]
+    }
+  },
+  {
+    "name": "getTicketById",
+    "description": "Get one ticket. Returns one ticket with its title, status, priority and assignee. Changes nothing.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the ticket, as returned by listTickets or searchTickets."
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    }
+  },
+  {
+    "name": "createTicket",
+    "description": "Create a ticket. Creates a new ticket with the status open and returns it.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Short title of the ticket."
+        },
+        "text": {
+          "type": "string",
+          "description": "The first message of the ticket."
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "low",
+            "normal",
+            "high"
+          ],
+          "default": "normal",
+          "description": "How urgent the ticket is. Default normal."
+        }
+      },
+      "required": [
+        "title"
+      ]
+    }
+  },
+  {
+    "name": "updateTicketStatus",
+    "description": "Change the status of a ticket. Sets the status of one ticket to open, pending or closed. To close many tickets at once use bulkCloseTickets.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the ticket."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "pending",
+            "closed"
+          ],
+          "description": "The new status."
+        }
+      },
+      "required": [
+        "ticketId",
+        "status"
+      ]
+    }
+  },
+  {
+    "name": "assignTicket",
+    "description": "Assign a ticket to a user. Makes one user responsible for the ticket. Replaces the earlier assignee.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the ticket."
+        },
+        "userId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the user, as returned by listUsers."
+        }
+      },
+      "required": [
+        "ticketId",
+        "userId"
+      ]
+    }
+  },
+  {
+    "name": "deleteTicket",
+    "description": "Delete a ticket. Permanently deletes the ticket and all its comments. This cannot be undone.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the ticket."
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    }
+  },
+  {
+    "name": "listTicketComments",
+    "description": "List the comments of a ticket. Returns everything that has been said on one ticket, oldest first.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the ticket."
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    }
+  },
+  {
+    "name": "addComment",
+    "description": "Add a comment to a ticket. Adds one comment to the end of the ticket. The customer does not see internal comments.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the ticket."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The comment."
+        },
+        "internal": {
+          "type": "boolean",
+          "default": false,
+          "description": "True for a note only the team can see. Default false."
+        }
+      },
+      "required": [
+        "ticketId",
+        "text"
+      ]
+    }
+  },
+  {
+    "name": "listUsers",
+    "description": "List users. Returns the users of the team, to find the id of a user.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20,
+          "description": "How many users to return, from 1 to 100. Default 20."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "getUserById",
+    "description": "Get one user. Returns one user with the name and the email address. Changes nothing.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the user, as returned by listUsers."
+        }
+      },
+      "required": [
+        "userId"
+      ]
+    }
+  },
+  {
+    "name": "exportTickets",
+    "description": "Start an export of all tickets. Starts a job that writes all tickets to a CSV file and answers at once. The file is not ready yet: poll the address in the Location header until it says done.",
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "bulkCloseTickets",
+    "description": "Close up to 50 tickets in one call. Closes every listed ticket, or none if any id is unknown. Cannot be undone in one step.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 1,
+          "maxItems": 50,
+          "description": "The ids of the tickets to close, at most 50."
+        }
+      },
+      "required": [
+        "ticketIds"
+      ]
+    }
+  },
+  {
+    "name": "getTicketStats",
+    "description": "Count the tickets opened since a date. Returns how many tickets were opened from the given day until now, and how many of them are still open.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "since": {
+          "type": "string",
+          "format": "date",
+          "description": "The first day to count, as a date such as 2026-12-01."
+        }
+      },
+      "required": [
+        "since"
+      ]
+    }
+  }
+]

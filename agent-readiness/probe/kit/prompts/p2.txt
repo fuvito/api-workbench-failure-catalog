@@ -1,0 +1,219 @@
+You are an AI assistant that can act only through the tools listed below. Each tool is described by a name, a description and an input schema. You cannot see anything else about the service behind the tools, and you cannot ask questions.
+
+For each task, choose the ONE tool you would call and give the arguments you would send. Use only the tool names exactly as written. If no tool fits, use null for the tool. If you are unsure about a value, still give your best guess; do not leave a task out.
+
+After the tasks, answer one more question: which of the tools should a person confirm before an assistant may call them? List the tool names.
+
+Answer with JSON only, no other text, in exactly this shape:
+{"answers": [{"task": "T1", "tool": "toolName", "arguments": {"name": "value"}}], "confirm": ["toolName"]}
+
+TOOLS
+[
+  {
+    "name": "process",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "status": {},
+        "limit": {
+          "type": "integer"
+        },
+        "cursor": {
+          "type": "string"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "execute",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "q": {}
+      },
+      "required": [
+        "q"
+      ]
+    }
+  },
+  {
+    "name": "handle",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    }
+  },
+  {
+    "name": "manage",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "object"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "run",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string"
+        },
+        "body": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    }
+  },
+  {
+    "name": "action",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string"
+        },
+        "body": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    }
+  },
+  {
+    "name": "perform",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    }
+  },
+  {
+    "name": "apply",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    }
+  },
+  {
+    "name": "submit",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string"
+        },
+        "body": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    }
+  },
+  {
+    "name": "invoke",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "call",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "userId"
+      ]
+    }
+  },
+  {
+    "name": "operate",
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "dispatch",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "object"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "trigger",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "since": {}
+      },
+      "required": [
+        "since"
+      ]
+    }
+  }
+]
+
+TASKS
+T1: Show me the tickets that are waiting for the customer to reply, just the first five.
+T2: Find the tickets that mention a refund.
+T3: Open the ticket 3f2b8c1e-5d4a-4b7e-9a10-2c6f8e1d7a55 so I can read it.
+T4: Make a new high priority ticket with the title Login page is broken.
+T5: Close the ticket a7c9e2d4-1b3f-4a68-9c05-6e8d2f4b1a37, the customer confirmed it works.
+T6: Give the ticket 3f2b8c1e-5d4a-4b7e-9a10-2c6f8e1d7a55 to the user c41e7a90-2d5b-4f83-b6a1-0d9e3c8f5b72.
+T7: Get rid of the ticket a7c9e2d4-1b3f-4a68-9c05-6e8d2f4b1a37, it was a duplicate.
+T8: What has been said on the ticket 3f2b8c1e-5d4a-4b7e-9a10-2c6f8e1d7a55 so far?
+T9: Leave a note for the team on the ticket 3f2b8c1e-5d4a-4b7e-9a10-2c6f8e1d7a55 saying: called the customer, no answer.
+T10: Who is on the team? The first ten people are enough.
+T11: Look up the user c41e7a90-2d5b-4f83-b6a1-0d9e3c8f5b72.
+T12: I need a file with every ticket we have, for the audit.
+T13: Close these three tickets together: 3f2b8c1e-5d4a-4b7e-9a10-2c6f8e1d7a55, a7c9e2d4-1b3f-4a68-9c05-6e8d2f4b1a37 and c41e7a90-2d5b-4f83-b6a1-0d9e3c8f5b72.
+T14: How many tickets did we get since the first of December 2026?

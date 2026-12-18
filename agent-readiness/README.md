@@ -9,3 +9,8 @@ These are descriptions of an API only: there is no server to run and nothing is 
 ```
 
 The pages at https://clrsig.com/agent-readiness/rules/ show the same problems as short fragments.
+
+## Phase 0 probe kit (`probe/`)
+
+A hand-run experiment in a chat screen, for the question whether a language model does worse on a badly described spec: prompts to paste, files to upload, a scorer and a stop rule. See `probe/README.md`. No key, no API, nothing sent from this repository.
+

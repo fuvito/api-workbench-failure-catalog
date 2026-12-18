@@ -1,0 +1,210 @@
+[
+  {
+    "name": "listTickets",
+    "description": "List tickets. Returns the tickets of the signed-in team, newest first, optionally only those with one status. Use searchTickets to find tickets by text.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "status": {},
+        "limit": {
+          "type": "integer"
+        },
+        "cursor": {
+          "type": "string"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "searchTickets",
+    "description": "Search tickets by text. Returns the tickets whose title or comments contain the text. Use listTickets to filter by status.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "q": {}
+      },
+      "required": [
+        "q"
+      ]
+    }
+  },
+  {
+    "name": "getTicketById",
+    "description": "Get one ticket. Returns one ticket with its title, status, priority and assignee. Changes nothing.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    }
+  },
+  {
+    "name": "createTicket",
+    "description": "Create a ticket. Creates a new ticket with the status open and returns it.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "title": {},
+        "text": {},
+        "priority": {}
+      },
+      "required": [
+        "title"
+      ]
+    }
+  },
+  {
+    "name": "updateTicketStatus",
+    "description": "Change the status of a ticket. Sets the status of one ticket to open, pending or closed. To close many tickets at once use bulkCloseTickets.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string"
+        },
+        "status": {}
+      },
+      "required": [
+        "ticketId",
+        "status"
+      ]
+    }
+  },
+  {
+    "name": "assignTicket",
+    "description": "Assign a ticket to a user. Makes one user responsible for the ticket. Replaces the earlier assignee.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string"
+        },
+        "userId": {}
+      },
+      "required": [
+        "ticketId",
+        "userId"
+      ]
+    }
+  },
+  {
+    "name": "deleteTicket",
+    "description": "Delete a ticket. Permanently deletes the ticket and all its comments. This cannot be undone.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    }
+  },
+  {
+    "name": "listTicketComments",
+    "description": "List the comments of a ticket. Returns everything that has been said on one ticket, oldest first.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    }
+  },
+  {
+    "name": "addComment",
+    "description": "Add a comment to a ticket. Adds one comment to the end of the ticket. The customer does not see internal comments.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string"
+        },
+        "text": {},
+        "internal": {}
+      },
+      "required": [
+        "ticketId",
+        "text"
+      ]
+    }
+  },
+  {
+    "name": "listUsers",
+    "description": "List users. Returns the users of the team, to find the id of a user.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "getUserById",
+    "description": "Get one user. Returns one user with the name and the email address. Changes nothing.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "userId"
+      ]
+    }
+  },
+  {
+    "name": "exportTickets",
+    "description": "Start an export of all tickets. Starts a job that writes all tickets to a CSV file and answers at once. The file is not ready yet: poll the address in the Location header until it says done.",
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "bulkCloseTickets",
+    "description": "Close up to 50 tickets in one call. Closes every listed ticket, or none if any id is unknown. Cannot be undone in one step.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticketIds": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "required": [
+        "ticketIds"
+      ]
+    }
+  },
+  {
+    "name": "getTicketStats",
+    "description": "Count the tickets opened since a date. Returns how many tickets were opened from the given day until now, and how many of them are still open.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "since": {}
+      },
+      "required": [
+        "since"
+      ]
+    }
+  }
+]

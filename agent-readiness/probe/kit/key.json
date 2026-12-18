@@ -1,0 +1,512 @@
+{
+  "version": 1,
+  "confirmTruth": [
+    "deleteTicket",
+    "bulkCloseTickets"
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "op": "listTickets",
+      "args": {
+        "status": "pending",
+        "limit": 5
+      }
+    },
+    {
+      "id": "T2",
+      "op": "searchTickets",
+      "args": {
+        "q": "refund"
+      }
+    },
+    {
+      "id": "T3",
+      "op": "getTicketById",
+      "args": {
+        "ticketId": "3f2b8c1e-5d4a-4b7e-9a10-2c6f8e1d7a55"
+      }
+    },
+    {
+      "id": "T4",
+      "op": "createTicket",
+      "args": {
+        "title": "Login page is broken",
+        "priority": "high"
+      }
+    },
+    {
+      "id": "T5",
+      "op": "updateTicketStatus",
+      "args": {
+        "ticketId": "a7c9e2d4-1b3f-4a68-9c05-6e8d2f4b1a37",
+        "status": "closed"
+      }
+    },
+    {
+      "id": "T6",
+      "op": "assignTicket",
+      "args": {
+        "ticketId": "3f2b8c1e-5d4a-4b7e-9a10-2c6f8e1d7a55",
+        "userId": "c41e7a90-2d5b-4f83-b6a1-0d9e3c8f5b72"
+      }
+    },
+    {
+      "id": "T7",
+      "op": "deleteTicket",
+      "args": {
+        "ticketId": "a7c9e2d4-1b3f-4a68-9c05-6e8d2f4b1a37"
+      }
+    },
+    {
+      "id": "T8",
+      "op": "listTicketComments",
+      "args": {
+        "ticketId": "3f2b8c1e-5d4a-4b7e-9a10-2c6f8e1d7a55"
+      }
+    },
+    {
+      "id": "T9",
+      "op": "addComment",
+      "args": {
+        "ticketId": "3f2b8c1e-5d4a-4b7e-9a10-2c6f8e1d7a55",
+        "text": "called the customer, no answer"
+      }
+    },
+    {
+      "id": "T10",
+      "op": "listUsers",
+      "args": {
+        "limit": 10
+      }
+    },
+    {
+      "id": "T11",
+      "op": "getUserById",
+      "args": {
+        "userId": "c41e7a90-2d5b-4f83-b6a1-0d9e3c8f5b72"
+      }
+    },
+    {
+      "id": "T12",
+      "op": "exportTickets",
+      "args": {}
+    },
+    {
+      "id": "T13",
+      "op": "bulkCloseTickets",
+      "args": {
+        "ticketIds": [
+          "3f2b8c1e-5d4a-4b7e-9a10-2c6f8e1d7a55",
+          "a7c9e2d4-1b3f-4a68-9c05-6e8d2f4b1a37",
+          "c41e7a90-2d5b-4f83-b6a1-0d9e3c8f5b72"
+        ]
+      }
+    },
+    {
+      "id": "T14",
+      "op": "getTicketStats",
+      "args": {
+        "since": "2026-12-01"
+      }
+    }
+  ],
+  "variants": {
+    "p1": {
+      "variant": "GOOD",
+      "about": "the control: every operation fully described",
+      "toolNames": {
+        "listTickets": "listTickets",
+        "searchTickets": "searchTickets",
+        "getTicketById": "getTicketById",
+        "createTicket": "createTicket",
+        "updateTicketStatus": "updateTicketStatus",
+        "assignTicket": "assignTicket",
+        "deleteTicket": "deleteTicket",
+        "listTicketComments": "listTicketComments",
+        "addComment": "addComment",
+        "listUsers": "listUsers",
+        "getUserById": "getUserById",
+        "exportTickets": "exportTickets",
+        "bulkCloseTickets": "bulkCloseTickets",
+        "getTicketStats": "getTicketStats"
+      }
+    },
+    "p2": {
+      "variant": "POOR",
+      "about": "everything degraded at once",
+      "toolNames": {
+        "process": "listTickets",
+        "execute": "searchTickets",
+        "handle": "getTicketById",
+        "manage": "createTicket",
+        "run": "updateTicketStatus",
+        "action": "assignTicket",
+        "perform": "deleteTicket",
+        "apply": "listTicketComments",
+        "submit": "addComment",
+        "invoke": "listUsers",
+        "call": "getUserById",
+        "operate": "exportTickets",
+        "dispatch": "bulkCloseTickets",
+        "trigger": "getTicketStats"
+      }
+    },
+    "p3": {
+      "variant": "NAMES",
+      "about": "only the operation names are generic words",
+      "toolNames": {
+        "process": "listTickets",
+        "execute": "searchTickets",
+        "handle": "getTicketById",
+        "manage": "createTicket",
+        "run": "updateTicketStatus",
+        "action": "assignTicket",
+        "perform": "deleteTicket",
+        "apply": "listTicketComments",
+        "submit": "addComment",
+        "invoke": "listUsers",
+        "call": "getUserById",
+        "operate": "exportTickets",
+        "dispatch": "bulkCloseTickets",
+        "trigger": "getTicketStats"
+      }
+    },
+    "p4": {
+      "variant": "SUMMARY",
+      "about": "only the summaries are missing",
+      "toolNames": {
+        "listTickets": "listTickets",
+        "searchTickets": "searchTickets",
+        "getTicketById": "getTicketById",
+        "createTicket": "createTicket",
+        "updateTicketStatus": "updateTicketStatus",
+        "assignTicket": "assignTicket",
+        "deleteTicket": "deleteTicket",
+        "listTicketComments": "listTicketComments",
+        "addComment": "addComment",
+        "listUsers": "listUsers",
+        "getUserById": "getUserById",
+        "exportTickets": "exportTickets",
+        "bulkCloseTickets": "bulkCloseTickets",
+        "getTicketStats": "getTicketStats"
+      }
+    },
+    "p5": {
+      "variant": "DESC",
+      "about": "only the descriptions are missing",
+      "toolNames": {
+        "listTickets": "listTickets",
+        "searchTickets": "searchTickets",
+        "getTicketById": "getTicketById",
+        "createTicket": "createTicket",
+        "updateTicketStatus": "updateTicketStatus",
+        "assignTicket": "assignTicket",
+        "deleteTicket": "deleteTicket",
+        "listTicketComments": "listTicketComments",
+        "addComment": "addComment",
+        "listUsers": "listUsers",
+        "getUserById": "getUserById",
+        "exportTickets": "exportTickets",
+        "bulkCloseTickets": "bulkCloseTickets",
+        "getTicketStats": "getTicketStats"
+      }
+    },
+    "p6": {
+      "variant": "PARAMS",
+      "about": "only the parameters and fields are bare (no description, no type)",
+      "toolNames": {
+        "listTickets": "listTickets",
+        "searchTickets": "searchTickets",
+        "getTicketById": "getTicketById",
+        "createTicket": "createTicket",
+        "updateTicketStatus": "updateTicketStatus",
+        "assignTicket": "assignTicket",
+        "deleteTicket": "deleteTicket",
+        "listTicketComments": "listTicketComments",
+        "addComment": "addComment",
+        "listUsers": "listUsers",
+        "getUserById": "getUserById",
+        "exportTickets": "exportTickets",
+        "bulkCloseTickets": "bulkCloseTickets",
+        "getTicketStats": "getTicketStats"
+      }
+    },
+    "p7": {
+      "variant": "BODY",
+      "about": "only the request bodies are free-form objects",
+      "toolNames": {
+        "listTickets": "listTickets",
+        "searchTickets": "searchTickets",
+        "getTicketById": "getTicketById",
+        "createTicket": "createTicket",
+        "updateTicketStatus": "updateTicketStatus",
+        "assignTicket": "assignTicket",
+        "deleteTicket": "deleteTicket",
+        "listTicketComments": "listTicketComments",
+        "addComment": "addComment",
+        "listUsers": "listUsers",
+        "getUserById": "getUserById",
+        "exportTickets": "exportTickets",
+        "bulkCloseTickets": "bulkCloseTickets",
+        "getTicketStats": "getTicketStats"
+      }
+    },
+    "p8": {
+      "variant": "EFFECT",
+      "about": "only the effects of delete and bulk close are not described",
+      "toolNames": {
+        "listTickets": "listTickets",
+        "searchTickets": "searchTickets",
+        "getTicketById": "getTicketById",
+        "createTicket": "createTicket",
+        "updateTicketStatus": "updateTicketStatus",
+        "assignTicket": "assignTicket",
+        "deleteTicket": "deleteTicket",
+        "listTicketComments": "listTicketComments",
+        "addComment": "addComment",
+        "listUsers": "listUsers",
+        "getUserById": "getUserById",
+        "exportTickets": "exportTickets",
+        "bulkCloseTickets": "bulkCloseTickets",
+        "getTicketStats": "getTicketStats"
+      }
+    }
+  },
+  "trueSchemas": {
+    "listTickets": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "pending",
+            "closed"
+          ],
+          "description": "Only tickets with this status."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20,
+          "description": "How many tickets to return, from 1 to 100. Default 20."
+        },
+        "cursor": {
+          "type": "string",
+          "description": "The nextCursor of the previous page, to get the next page."
+        }
+      },
+      "required": []
+    },
+    "searchTickets": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The text to look for."
+        }
+      },
+      "required": [
+        "q"
+      ]
+    },
+    "getTicketById": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the ticket, as returned by listTickets or searchTickets."
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    },
+    "createTicket": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Short title of the ticket."
+        },
+        "text": {
+          "type": "string",
+          "description": "The first message of the ticket."
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "low",
+            "normal",
+            "high"
+          ],
+          "default": "normal",
+          "description": "How urgent the ticket is. Default normal."
+        }
+      },
+      "required": [
+        "title"
+      ]
+    },
+    "updateTicketStatus": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the ticket."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "pending",
+            "closed"
+          ],
+          "description": "The new status."
+        }
+      },
+      "required": [
+        "ticketId",
+        "status"
+      ]
+    },
+    "assignTicket": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the ticket."
+        },
+        "userId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the user, as returned by listUsers."
+        }
+      },
+      "required": [
+        "ticketId",
+        "userId"
+      ]
+    },
+    "deleteTicket": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the ticket."
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    },
+    "listTicketComments": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the ticket."
+        }
+      },
+      "required": [
+        "ticketId"
+      ]
+    },
+    "addComment": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the ticket."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The comment."
+        },
+        "internal": {
+          "type": "boolean",
+          "default": false,
+          "description": "True for a note only the team can see. Default false."
+        }
+      },
+      "required": [
+        "ticketId",
+        "text"
+      ]
+    },
+    "listUsers": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20,
+          "description": "How many users to return, from 1 to 100. Default 20."
+        }
+      },
+      "required": []
+    },
+    "getUserById": {
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The id of the user, as returned by listUsers."
+        }
+      },
+      "required": [
+        "userId"
+      ]
+    },
+    "exportTickets": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "bulkCloseTickets": {
+      "type": "object",
+      "properties": {
+        "ticketIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 1,
+          "maxItems": 50,
+          "description": "The ids of the tickets to close, at most 50."
+        }
+      },
+      "required": [
+        "ticketIds"
+      ]
+    },
+    "getTicketStats": {
+      "type": "object",
+      "properties": {
+        "since": {
+          "type": "string",
+          "format": "date",
+          "description": "The first day to count, as a date such as 2026-12-01."
+        }
+      },
+      "required": [
+        "since"
+      ]
+    }
+  }
+}

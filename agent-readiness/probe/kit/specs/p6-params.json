@@ -1,0 +1,622 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Tickets (PARAMS)",
+    "version": "1"
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/tickets": {
+      "get": {
+        "operationId": "listTickets",
+        "responses": {
+          "200": {
+            "description": "Done."
+          },
+          "404": {
+            "description": "Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "What went wrong."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "List tickets",
+        "description": "Returns the tickets of the signed-in team, newest first, optionally only those with one status. Use searchTickets to find tickets by text.",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {}
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createTicket",
+        "responses": {
+          "200": {
+            "description": "Done."
+          },
+          "404": {
+            "description": "Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "What went wrong."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create a ticket",
+        "description": "Creates a new ticket with the status open and returns it.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {},
+                  "text": {},
+                  "priority": {}
+                },
+                "required": [
+                  "title"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tickets/search": {
+      "get": {
+        "operationId": "searchTickets",
+        "responses": {
+          "200": {
+            "description": "Done."
+          },
+          "404": {
+            "description": "Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "What went wrong."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Search tickets by text",
+        "description": "Returns the tickets whose title or comments contain the text. Use listTickets to filter by status.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {}
+          }
+        ]
+      }
+    },
+    "/tickets/{ticketId}": {
+      "get": {
+        "operationId": "getTicketById",
+        "responses": {
+          "200": {
+            "description": "Done."
+          },
+          "404": {
+            "description": "Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "What went wrong."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get one ticket",
+        "description": "Returns one ticket with its title, status, priority and assignee. Changes nothing.",
+        "parameters": [
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteTicket",
+        "responses": {
+          "200": {
+            "description": "Done."
+          },
+          "404": {
+            "description": "Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "What went wrong."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Delete a ticket",
+        "description": "Permanently deletes the ticket and all its comments. This cannot be undone.",
+        "parameters": [
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/tickets/{ticketId}/status": {
+      "patch": {
+        "operationId": "updateTicketStatus",
+        "responses": {
+          "200": {
+            "description": "Done."
+          },
+          "404": {
+            "description": "Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "What went wrong."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Change the status of a ticket",
+        "description": "Sets the status of one ticket to open, pending or closed. To close many tickets at once use bulkCloseTickets.",
+        "parameters": [
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {}
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tickets/{ticketId}/assignee": {
+      "put": {
+        "operationId": "assignTicket",
+        "responses": {
+          "200": {
+            "description": "Done."
+          },
+          "404": {
+            "description": "Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "What went wrong."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Assign a ticket to a user",
+        "description": "Makes one user responsible for the ticket. Replaces the earlier assignee.",
+        "parameters": [
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "userId": {}
+                },
+                "required": [
+                  "userId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tickets/{ticketId}/comments": {
+      "get": {
+        "operationId": "listTicketComments",
+        "responses": {
+          "200": {
+            "description": "Done."
+          },
+          "404": {
+            "description": "Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "What went wrong."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "List the comments of a ticket",
+        "description": "Returns everything that has been said on one ticket, oldest first.",
+        "parameters": [
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "addComment",
+        "responses": {
+          "200": {
+            "description": "Done."
+          },
+          "404": {
+            "description": "Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "What went wrong."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Add a comment to a ticket",
+        "description": "Adds one comment to the end of the ticket. The customer does not see internal comments.",
+        "parameters": [
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "text": {},
+                  "internal": {}
+                },
+                "required": [
+                  "text"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users": {
+      "get": {
+        "operationId": "listUsers",
+        "responses": {
+          "200": {
+            "description": "Done."
+          },
+          "404": {
+            "description": "Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "What went wrong."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "List users",
+        "description": "Returns the users of the team, to find the id of a user.",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/users/{userId}": {
+      "get": {
+        "operationId": "getUserById",
+        "responses": {
+          "200": {
+            "description": "Done."
+          },
+          "404": {
+            "description": "Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "What went wrong."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get one user",
+        "description": "Returns one user with the name and the email address. Changes nothing.",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/tickets/export": {
+      "post": {
+        "operationId": "exportTickets",
+        "responses": {
+          "202": {
+            "description": "Accepted.",
+            "headers": {
+              "Location": {
+                "description": "Address to poll for the outcome.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "What went wrong."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Start an export of all tickets",
+        "description": "Starts a job that writes all tickets to a CSV file and answers at once. The file is not ready yet: poll the address in the Location header until it says done."
+      }
+    },
+    "/tickets/bulk-close": {
+      "post": {
+        "operationId": "bulkCloseTickets",
+        "responses": {
+          "200": {
+            "description": "Done."
+          },
+          "404": {
+            "description": "Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "What went wrong."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Close up to 50 tickets in one call",
+        "description": "Closes every listed ticket, or none if any id is unknown. Cannot be undone in one step.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ticketIds": {
+                    "type": "array",
+                    "items": {}
+                  }
+                },
+                "required": [
+                  "ticketIds"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/ticket-stats": {
+      "get": {
+        "operationId": "getTicketStats",
+        "responses": {
+          "200": {
+            "description": "Done."
+          },
+          "404": {
+            "description": "Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "What went wrong."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Count the tickets opened since a date",
+        "description": "Returns how many tickets were opened from the given day until now, and how many of them are still open.",
+        "parameters": [
+          {
+            "name": "since",
+            "in": "query",
+            "required": true,
+            "schema": {}
+          }
+        ]
+      }
+    }
+  }
+}
