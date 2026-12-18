@@ -1,0 +1,46 @@
+# CS-AGENT-007: the same spec with the problem fixed.
+# Check: clrsig agent-readiness fixed.yaml
+openapi: "3.0.3"
+info:
+  title: "Notes"
+  version: "1"
+security:
+  - bearer: []
+components:
+  securitySchemes:
+    bearer:
+      type: "http"
+      scheme: "bearer"
+paths:
+  "/notes/{noteId}":
+    get:
+      operationId: "getNoteById"
+      summary: "Get a note"
+      description: "Returns one note so an agent can read it. Changes nothing."
+      parameters:
+        - name: "noteId"
+          in: "path"
+          required: true
+          description: "The note to return."
+          schema:
+            type: "string"
+            format: "uuid"
+        - name: "limit"
+          in: "query"
+          description: "How many."
+          schema:
+            type: "integer"
+            maximum: 100
+      responses:
+        "200":
+          description: "The note."
+        "404":
+          description: "Not found."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  message:
+                    type: "string"
+                    description: "What went wrong."
